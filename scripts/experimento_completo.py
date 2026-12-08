@@ -1,7 +1,7 @@
 """Expresión completa por stream con SimHash + re-ranking RP: F1 y error estimado vs real.
 
     python scripts/experimento_completo.py <carpeta_gdc> [--queries 500] [--b 256] [--m 256] [--f 10]
-        [--threads 1] [--out results/completo_expresion] [--fig results/figures]
+        [--threads 1] [--out results/exploratorio/completo_expresion] [--fig results/exploratorio/figuras]
 
 Ver ``tcgaknn.completo``. Fija 1 hilo de BLAS antes de importar NumPy.
 """
@@ -23,8 +23,8 @@ def main() -> None:
     ap.add_argument("--f", type=int, default=10)
     ap.add_argument("--seed", type=int, default=2026)
     ap.add_argument("--threads", type=int, default=1)
-    ap.add_argument("--out", type=Path, default=Path("results/completo_expresion"))
-    ap.add_argument("--fig", type=Path, default=Path("results/figures"))
+    ap.add_argument("--out", type=Path, default=Path("results/exploratorio/completo_expresion"))
+    ap.add_argument("--fig", type=Path, default=Path("results/exploratorio/figuras"))
     a = ap.parse_args()
     sys.stdout.reconfigure(encoding="utf-8")  # la consola de Windows (cp1252) no imprime Δ ni −
     for var in ("OMP_NUM_THREADS", "OPENBLAS_NUM_THREADS", "MKL_NUM_THREADS"):

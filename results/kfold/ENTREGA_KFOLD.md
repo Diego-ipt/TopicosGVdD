@@ -72,7 +72,7 @@ Los valores b/c aparecen por semilla (2026 · 2027 · 2028).
 
 ## 4. Qué se le entrega a Antonia
 
-### 4.1 `KFOLD/predicciones_kfold.csv` (archivo principal)
+### 4.1 `results/kfold/predicciones_kfold.csv` (archivo principal)
 
 Tiene 27.681 filas: una por **(semilla, paciente)**, es decir 9.227 × 3. También quedó una copia en Descargas para enviar.
 
@@ -87,7 +87,7 @@ Tiene 27.681 filas: una por **(semilla, paciente)**, es decir 9.227 × 3. Tambi�
 | `recall_m64` … `recall_m4096` | Fracción de los 10 vecinos exactos que LSH recuperó (0 a 1) |
 | `n_candidatos` | Candidatos revisados por LSH para ese paciente (igual para todos los m) |
 
-### 4.2 `KFOLD/resumen_m.json`
+### 4.2 `results/kfold/resumen_m.json`
 
 Para cada semilla y cada m incluye:
 - `accuracy`, `recall_medio`, `fraccion_candidatos_media` y `concordancia_con_exacto`;
@@ -96,7 +96,7 @@ Para cada semilla y cada m incluye:
 
 Sirve para el gráfico de **calidad vs memoria**.
 
-### 4.3 `KFOLD/predicciones_test_n6459.csv` (solo para probar el script)
+### 4.3 `results/kfold/predicciones_test_n6459.csv` (solo para probar el script)
 
 - Tiene 1.384 filas, con las mismas columnas base (`tipo_real`, `pred_exacto` y `pred_lsh_m512`).
 - Corresponde al **TEST ya ejecutado** con la configuración congelada anterior: base de 6.459 pacientes y **LSH 16×6**, m = 512, semilla 2026. Su accuracy es 92,70 % para el exacto y 91,69 % para LSH, verificada contra `test_final.json`.
@@ -127,7 +127,7 @@ Esto se corre en WSL. Los archivos intermedios (`data/kfold/*.npy`, ~5 GB) no se
 python scripts/kfold_preparar.py data/raw --out data/kfold --cols 4096 --lsh-seed 2026
 python scripts/kfold_preparar.py data/raw --out data/kfold --cols 4096 --lsh-seed 2027 --no-exact
 python scripts/kfold_preparar.py data/raw --out data/kfold --cols 4096 --lsh-seed 2028 --no-exact
-python scripts/kfold_lsh_m.py --data data/kfold --out KFOLD --seeds 2026 2027 2028
+python scripts/kfold_lsh_m.py --data data/kfold --out results/kfold --seeds 2026 2027 2028
 ```
 
 **Tiempo total:** ~45 min. Son 3 pasadas de preparación de ~7 min cada una y ~20 min de evaluación.
@@ -139,4 +139,4 @@ python scripts/kfold_lsh_m.py --data data/kfold --out KFOLD --seeds 2026 2027 20
 - `scripts/exportar_predicciones_test.py`: genera el CSV de TEST;
 - `tests/test_kfold.py`.
 
-Más detalle en `KFOLD/README.md`.
+Más detalle en `results/kfold/README.md`.

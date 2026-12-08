@@ -1,3 +1,5 @@
+> **Registro histórico (noviembre 2026).** Se conserva como referencia del proceso; puede contener cifras o rutas desactualizadas. La documentación vigente está en `README.md` y `readme.txt` de la raíz.
+
 # Protocolo auditado: TCGA PanCanAtlas, búsqueda ANN y clasificación
 
 **Estado:** código validado sobre datos sintéticos y tests automáticos; **pendiente validación de la integración con los archivos originales A1/A2/A3**, que no estaban en el ZIP del repositorio. **No es un sistema clínico.**

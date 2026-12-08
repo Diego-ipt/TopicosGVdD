@@ -1,14 +1,11 @@
 # Resultados de VALIDACIÓN y TEST final sobre la cohorte real (corridas del 22-11-2026)
 
-> Esta carpeta mezcla resultados de dos etapas del proyecto. **No combinarlos en una misma tabla.**
+> | Archivo | Protocolo |
+> |---|---|
+> | `validation.{csv,json}`, `configuraciones_congeladas.json`, `pareado_val.csv`, `diagnostico_rerank_val.csv`, `figuras_validacion/` | cohorte 9.227, train/val/test por paciente, fase VALIDACIÓN |
+> | `test_final.csv`, `pareado_test.csv`, `figuras_test/` | misma cohorte, fase TEST final (una sola vez, configuraciones congeladas) |
 >
-> | Archivo | Origen | Protocolo |
-> |---|---|---|
-> | `expresion.csv`, `mutaciones.csv`, `resumen.json` | rama `main`, commit `bd9b65d` (pipeline antiguo) | cohorte 10.215, primeros 5.000 genes, sin train/val/test por paciente |
-> | `validation.{csv,json}`, `configuraciones_congeladas.json`, `pareado_val.csv`, `diagnostico_rerank_val.csv`, `figuras_validacion/` | esta corrida | cohorte 9.227, train/val/test por paciente, fase VALIDACIÓN |
-> | `test_final.csv`, `pareado_test.csv`, `figuras_test/` | esta corrida | misma cohorte, fase TEST final (una sola vez, configuraciones congeladas) |
->
-> Lo mismo aplica a `results/figures/escalabilidad_*.png` (pipeline antiguo).
+> Los resultados del pipeline antiguo (`expresion.csv`, `mutaciones.csv`, `resumen.json` y las figuras `escalabilidad_*.png`; cohorte 10.215, primeros 5.000 genes, sin train/val/test por paciente) están en `results/exploratorio/`. **No combinarlos con estos en una misma tabla.**
 
 ## Qué se ejecutó
 

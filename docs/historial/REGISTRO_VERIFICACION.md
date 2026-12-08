@@ -1,3 +1,5 @@
+> **Registro histórico (noviembre 2026).** Se conserva como referencia del proceso; puede contener cifras o rutas desactualizadas. La documentación vigente está en `README.md` y `readme.txt` de la raíz.
+
 
 ## Suite completa
 

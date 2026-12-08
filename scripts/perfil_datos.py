@@ -1,7 +1,7 @@
 """Perfila los datos en streaming para decidir qué medidas de similitud aplican.
 
     python scripts/perfil_datos.py <carpeta> --types expression mirna ... \
-        --samples 400 --max-features 20000 --max-rows N --seed 2026 --out results/perfil
+        --samples 400 --max-features 20000 --max-rows N --seed 2026 --out results/exploratorio/perfil
 
 Escribe ``<out>/<tipo>.json`` (y ``<tipo>_rasgos.npz`` con los estadísticos por
 rasgo) y regenera ``<out>/RESUMEN.md`` con todos los JSON presentes, de modo que
@@ -29,7 +29,7 @@ def main(argv: list[str] | None = None) -> int:
     ap.add_argument("--max-features", type=int, default=20000)
     ap.add_argument("--max-rows", type=int, default=None, help="límite de filas (rasgos/eventos) por tipo")
     ap.add_argument("--seed", type=int, default=2026)
-    ap.add_argument("--out", default="results/perfil")
+    ap.add_argument("--out", default="results/exploratorio/perfil")
     ap.add_argument("--progress", type=int, default=20000, help="cada cuántas filas informar (0 = nunca)")
     ap.add_argument("--only-summary", action="store_true")
     a = ap.parse_args(argv)

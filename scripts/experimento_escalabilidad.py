@@ -2,7 +2,7 @@
 
     python scripts/experimento_escalabilidad.py <carpeta_gdc> [--g-max 5000] [--n-max 4000]
         [--queries 200] [--sizes 250 500 1000 2000 4000] [--threads 1] [--sin-mutaciones]
-        [--out results/escalabilidad] [--fig results/figures]
+        [--out results/exploratorio/escalabilidad_inicial] [--fig results/exploratorio/figuras]
 
 Por defecto fija 1 hilo de BLAS (antes de importar NumPy) para comparar algoritmos
 y no paralelismo. Ver ``tcgaknn.escalabilidad``.
@@ -26,8 +26,8 @@ def main() -> None:
     ap.add_argument("--seed", type=int, default=2026)
     ap.add_argument("--threads", type=int, default=1)
     ap.add_argument("--sin-mutaciones", action="store_true")
-    ap.add_argument("--out", type=Path, default=Path("results/escalabilidad"))
-    ap.add_argument("--fig", type=Path, default=Path("results/figures"))
+    ap.add_argument("--out", type=Path, default=Path("results/exploratorio/escalabilidad_inicial"))
+    ap.add_argument("--fig", type=Path, default=Path("results/exploratorio/figuras"))
     a = ap.parse_args()
     for var in ("OMP_NUM_THREADS", "OPENBLAS_NUM_THREADS", "MKL_NUM_THREADS"):
         os.environ[var] = str(a.threads)

@@ -1351,7 +1351,7 @@ def summary_markdown(results: Sequence[Mapping[str, Any]]) -> str:
     """Genera RESUMEN.md a partir de los JSON de cada tipo."""
     L = ["# Perfil de los datos y aplicabilidad de las medidas de similitud", "",
          "Generado por `scripts/perfil_datos.py` (módulo `tcgaknn.perfil`). Cada sección resume "
-         "`results/perfil/<tipo>.json`.", "",
+         "`results/exploratorio/perfil/<tipo>.json`.", "",
          "- **Estadísticos por rasgo**: exactos sobre las filas leídas del stream (todas, salvo que se indique límite).",
          "- **Comparación de medidas**: sobre un *sketch* S × F (S muestras estratificadas por tipo de cáncer, "
          "una por paciente, códigos 01/03/06; F rasgos por reservoir sampling). Pureza@k = fracción de los k "

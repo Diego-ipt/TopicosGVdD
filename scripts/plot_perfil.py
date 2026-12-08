@@ -1,6 +1,6 @@
-"""Gráficos del perfilado de datos (results/perfil/*.json, *_rasgos.npz).
+"""Gráficos del perfilado de datos (results/exploratorio/perfil/*.json, *_rasgos.npz).
 
-    python scripts/plot_perfil.py [--perfil results/perfil] [--out results/figures]
+    python scripts/plot_perfil.py [--perfil results/exploratorio/perfil] [--out results/exploratorio/figuras]
 
 Genera:
 - perfil_pureza.png: pureza@5 del k-NN por medida × preprocesamiento, una ómica por panel.
@@ -144,8 +144,8 @@ def plot_mutaciones(d: dict, out: Path) -> None:
 
 def main() -> None:
     ap = argparse.ArgumentParser()
-    ap.add_argument("--perfil", type=Path, default=Path("results/perfil"))
-    ap.add_argument("--out", type=Path, default=Path("results/figures"))
+    ap.add_argument("--perfil", type=Path, default=Path("results/exploratorio/perfil"))
+    ap.add_argument("--out", type=Path, default=Path("results/exploratorio/figuras"))
     a = ap.parse_args()
     a.out.mkdir(parents=True, exist_ok=True)
     data = load(a.perfil)
