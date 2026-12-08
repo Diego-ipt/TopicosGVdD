@@ -51,9 +51,13 @@ def embeddings(P: np.ndarray, seed: int) -> tuple[np.ndarray, np.ndarray, np.nda
     from sklearn.decomposition import PCA
     from sklearn.manifold import TSNE
 
-    pca = PCA(n_components=50, random_state=seed).fit(P)
+    # Con los datos reales se usan 50 componentes y perplejidad 30; con el set de
+    # prueba (pocos pacientes) se acotan para que PCA y t-SNE sigan siendo válidos.
+    pca = PCA(n_components=min(50, *P.shape), random_state=seed).fit(P)
     Z50 = pca.transform(P)
-    tsne = TSNE(n_components=2, perplexity=30, init="pca", random_state=seed, learning_rate="auto").fit_transform(Z50)
+    perplexity = min(30.0, (P.shape[0] - 1) / 3)
+    tsne = TSNE(n_components=2, perplexity=perplexity, init="pca", random_state=seed,
+                learning_rate="auto").fit_transform(Z50)
     return Z50[:, :2], tsne, pca.explained_variance_ratio_[:2]
 
 

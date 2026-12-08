@@ -90,7 +90,7 @@ def heatmap_grid(data: dict[str, dict], key: str, sub: str | None, title: str, c
 
 def plot_distribuciones(perfil: Path, data: dict[str, dict], out: Path) -> None:
     tipos = [t for t in OMICAS if t != "mutations" and (perfil / f"{t}_rasgos.npz").exists()]
-    fig, axes = plt.subplots(2, len(tipos), figsize=(3.6 * len(tipos), 7))
+    fig, axes = plt.subplots(2, len(tipos), figsize=(3.6 * len(tipos), 7), squeeze=False)
     for c, t in enumerate(tipos):
         z = np.load(perfil / f"{t}_rasgos.npz")
         mean = z["media_t"] if "media_t" in z else z["media"]
