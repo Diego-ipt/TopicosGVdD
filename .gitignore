@@ -20,6 +20,7 @@ demo/processed/
 demo/results/
 demo/kfold/
 demo/kfold_results/
+demo/raw_regenerado/
 
 # Temporales
 *.tmp

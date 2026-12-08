@@ -51,6 +51,13 @@ Es un paquete Python puro: no tiene codigo nativo que compilar. La
     python -m pip install --upgrade pip
     python -m pip install -e ".[test,plot,performance]"
 
+Si en Ubuntu/Debian "python3 -m venv" falla con un error de "ensurepip",
+hay dos opciones:
+  - instalar el modulo que falta:  sudo apt install python3-venv
+  - o usar uv:
+        uv venv --python 3.12 .venv
+        uv pip install -e ".[test,plot,performance]"
+
 Para comprobar que la instalacion funciona, correr las pruebas automaticas
 (tardan ~40 s):
 
@@ -75,9 +82,10 @@ que los reales, para probar todo el flujo en segundos:
   merged_sample_quality_annotations.tsv
       (A3) Anotaciones de calidad de las muestras.
 
-Se pueden regenerar de forma identica con:
+Se pueden regenerar con el comando de abajo. Los .tsv salen identicos; el .xlsx
+tiene el mismo contenido y solo cambia su fecha interna.
 
-    python scripts/generar_demo.py --out demo/raw
+    python scripts/generar_demo.py --out demo/raw_regenerado
 
 IMPORTANTE: son datos simulados. Sirven para verificar que el codigo funciona,
 NO para sacar conclusiones sobre pacientes reales.
