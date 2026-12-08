@@ -12,7 +12,7 @@ Salidas en --out:
 - resumen_m.json: por semilla y m, accuracy, recall medio, fracción de candidatos y memoria.
 
 Uso:
-    python scripts/kfold_lsh_m.py --data data/kfold --out results/kfold
+    python scripts/kfold_lsh_m.py --data data/kfold --out KFOLD
 """
 from __future__ import annotations
 

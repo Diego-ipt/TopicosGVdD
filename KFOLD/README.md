@@ -37,7 +37,7 @@ Reproducir (en WSL; los `.npy` intermedios de `data/kfold/` no se suben porque p
 python scripts/kfold_preparar.py data/raw --out data/kfold --cols 4096 --lsh-seed 2026
 python scripts/kfold_preparar.py data/raw --out data/kfold --cols 4096 --lsh-seed 2027 --no-exact
 python scripts/kfold_preparar.py data/raw --out data/kfold --cols 4096 --lsh-seed 2028 --no-exact
-python scripts/kfold_lsh_m.py --data data/kfold --out results/kfold --seeds 2026 2027 2028
+python scripts/kfold_lsh_m.py --data data/kfold --out KFOLD --seeds 2026 2027 2028
 ```
 
 Tiempo aproximado: ~7 min por pasada de preparación (pico de RAM 2,5 GB) y ~20 min de evaluación con las 3 semillas.

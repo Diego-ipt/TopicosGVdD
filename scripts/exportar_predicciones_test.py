@@ -10,7 +10,7 @@ script de análisis pueda probarse con él.
 
 Uso:
     python scripts/exportar_predicciones_test.py --data data/processed \
-        --out results/escalabilidad/predicciones_test_n6459.csv --n 6459
+        --out KFOLD/predicciones_test_n6459.csv --n 6459
 """
 from __future__ import annotations
 
