@@ -63,8 +63,9 @@ Los valores b/c aparecen por semilla (2026 · 2027 · 2028).
 
 **Lectura preliminar (pendiente de confirmar con las pruebas estadísticas):**
 - **m ≤ 1.024:** b es claramente mayor que c, así que LSH pierde aciertos frente al exacto.
-- **m = 2.048 y 4.096:** b y c quedan parecidos, así que LSH prácticamente no se distingue del exacto.
-- **El umbral** parece estar entre 1.024 y 2.048.
+- **m = 2.048:** la diferencia ya es pequeña (0,1–0,3 puntos), pero McNemar exacto sin corrección todavía la detecta en 2 de las 3 semillas (p = 0,49 · 0,023 · 0,019).
+- **m = 4.096:** b y c quedan parecidos en las 3 semillas (p = 0,71 · 0,33 · 0,72), así que LSH no se distingue del exacto.
+- **El umbral** parece estar entre 2.048 y 4.096.
 - **Semillas:** las 3 difieren en menos de medio punto de accuracy.
 - **Recall:** incluso con m = 4.096 no llega a 1, porque las cubetas solo revisan ~41 % de la base y algunos vecinos verdaderos nunca entran como candidatos.
 

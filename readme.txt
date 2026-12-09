@@ -202,6 +202,12 @@ Comandos principales. Tiempos medidos en WSL2, Ryzen 7 7735HS, 7,4 GB de RAM.
   python scripts/kfold_preparar.py data/raw --out data/kfold --cols 4096 --lsh-seed 2028 --no-exact
   python scripts/kfold_lsh_m.py --data data/kfold --out results/kfold --seeds 2026 2027 2028
 
+  # Graficos del k-fold (accuracy, recall, memoria, tiempo y perdida vs m).
+  # Usa solo los resultados ya versionados en results/kfold, asi que funciona
+  # desde un clon del repositorio sin los datos reales; segundos.
+  python scripts/graficar_kfold.py
+  #   -> results/kfold/figuras/*.png, *.svg y valores_graficados.csv
+
 Los comandos completos, con benchmarks y graficos, estan en
 results/escalabilidad/README.md y results/kfold/README.md.
 
@@ -236,6 +242,6 @@ Scripts que funcionan SOLO con los datos reales:
     exploratorio/           perfil de datos, mapa 2D, experimento completo,
                             escalabilidad inicial, figuras
     escalabilidad/          validacion + test final (README propio)
-    kfold/                  k-fold: predicciones por paciente, resumen y
-                            documento de entrega (README propio)
+    kfold/                  k-fold: predicciones por paciente, resumen,
+                            figuras y documento de entrega (README propio)
   docs/historial/         registros historicos del proceso (no vigentes)

@@ -46,7 +46,8 @@ Proyecto de **Tópicos en Grandes Volúmenes de Datos (2026)**. Compara el k-NN 
 - **k-fold (9.227 consultas):**
   - exacto: 93,32 %;
   - LSH 32×6 sube de 88,6 % (m = 64) a 93,3 % (m = 4.096);
-  - desde m ≈ 2.048, LSH prácticamente no se distingue del exacto;
+  - la pérdida frente al exacto baja de 4,7 puntos (m = 64) a 0,2 (m = 2.048) y 0,04 (m = 4.096);
+  - McNemar exacto sin corrección: con m = 2.048 la diferencia aún es significativa en 2 de las 3 semillas (p ≈ 0,02); con m = 4.096 no lo es en ninguna;
   - la firma de m = 4.096 ocupa ~121 MB por fold, frente a ~600 MB de los perfiles completos.
 
 El detalle de cada etapa, sus limitaciones y los comandos exactos están en el README de su carpeta de resultados.
@@ -71,7 +72,7 @@ docs/historial/       registros históricos del proceso (no vigentes)
 | Datos de prueba | `generar_demo.py` |
 | Exploración | `count_stream.py`, `perfil_datos.py`, `plot_perfil.py`, `mapa_2d.py`, `experimento_completo.py`, `experimento_escalabilidad.py` |
 | Validación → test | `preparar_cohorte.py`, `escalabilidad.py` (`validar` / `test`), `experimentar.py`, `benchmark_pareado.py`, `graficar_escalabilidad.py`, `graficar_congeladas.py`, `graficar_compromiso.py`, `diagnostico_rerank.py` |
-| k-fold | `kfold_preparar.py`, `kfold_lsh_m.py`, `exportar_predicciones_test.py` |
+| k-fold | `kfold_preparar.py`, `kfold_lsh_m.py`, `graficar_kfold.py`, `exportar_predicciones_test.py` |
 | Utilidades | `crear_submatriz_real.py` |
 
 ## Pruebas

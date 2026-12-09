@@ -63,3 +63,24 @@ k-NN exacto: **0,9332**.
   - la semilla 2026 sale idéntica en dos corridas independientes.
 
 El análisis estadístico (F1-macro y McNemar global y por clase con Holm) se hace aparte, a partir de este CSV.
+
+## Gráficos (`figuras/`)
+
+```bash
+python scripts/graficar_kfold.py
+# opcional: --metadata data/kfold/metadata.json para leer los genes por fold desde la preparación
+```
+
+- **Datos:** solo `resumen_m.json` y `predicciones_kfold.csv`; no se vuelve a ejecutar nada. Antes de graficar, el script verifica:
+  - que sea LSH 32×6, k = 10, 5 folds, 9.227 pacientes y las semillas 2026, 2027 y 2028;
+  - que la accuracy (exacto y LSH) recalculada desde el CSV coincida con el JSON, y el recall dentro del redondeo del CSV;
+  - que la memoria no se cuente dos veces.
+- **Salidas** (PNG a 300 dpi y SVG), más `valores_graficados.csv` con cada valor dibujado:
+
+| Archivo | Qué muestra | Cálculo |
+|---|---|---|
+| `accuracy_vs_m` | Accuracy de LSH y del exacto | Promedio de las 3 semillas; la banda es el mínimo–máximo entre semillas (no es un intervalo de confianza) |
+| `recall_vs_m` | Recall@10 y la meta original de 0,90 | `recall_medio` por semilla; promedio y mínimo–máximo |
+| `memoria_vs_m` | Memoria de las firmas, del índice completo y de los perfiles originales | Firmas = base × m × 4 bytes; índice = firmas + códigos + tablas hash (`total_sin_omega`); perfiles = base × genes usados en el fold × 4 bytes (teórico). Promedio de los 5 folds, MB = 10⁶ bytes. Es memoria de estructuras, no RAM total. La matriz de proyección no se guarda (sus filas se regeneran por gen desde la semilla) |
+| `tiempo_vs_m` | Tiempo medio por consulta | `seconds_query` de cada semilla (suma de los 5 folds) / 9.227 × 1.000. Incluye la lectura y normalización de las firmas de las consultas, los códigos de banda, la búsqueda en las 32 tablas, la unión de candidatos y el reordenamiento. No incluye la construcción del índice, la preparación en streaming ni el voto. No es comparable con el benchmark del exacto del avance |
+| `perdida_accuracy_vs_m` | Pérdida de accuracy frente al exacto | (accuracy del exacto − accuracy de LSH) × 100, en puntos porcentuales, por semilla; promedio y mínimo–máximo |
