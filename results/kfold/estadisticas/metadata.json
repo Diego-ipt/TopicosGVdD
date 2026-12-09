@@ -1,0 +1,62 @@
+{
+  "alpha": 0.05,
+  "ms": [
+    64,
+    128,
+    256,
+    512,
+    1024,
+    2048,
+    4096
+  ],
+  "seeds": [
+    2026,
+    2027,
+    2028
+  ],
+  "clases": [
+    "ACC",
+    "BLCA",
+    "BRCA",
+    "CESC",
+    "CHOL",
+    "COAD",
+    "DLBC",
+    "ESCA",
+    "GBM",
+    "HNSC",
+    "KICH",
+    "KIRC",
+    "KIRP",
+    "LAML",
+    "LGG",
+    "LIHC",
+    "LUAD",
+    "LUSC",
+    "MESO",
+    "OV",
+    "PAAD",
+    "PCPG",
+    "PRAD",
+    "READ",
+    "SARC",
+    "SKCM",
+    "STAD",
+    "TGCT",
+    "THCA",
+    "THYM",
+    "UCEC",
+    "UCS",
+    "UVM"
+  ],
+  "n_pacientes": 9227,
+  "folds": 5,
+  "csv": "results/kfold/predicciones_kfold.csv",
+  "resumen": "results/kfold/resumen_m.json",
+  "advertencias": [
+    "Predicciones OOF: bases de folds solapadas; inferencia exploratoria.",
+    "No mezclar semillas ni interpretar p>=alpha como equivalencia.",
+    "Holm por clase: familia de clases dentro de cada (semilla,m); global: familia de dimensiones dentro de cada semilla.",
+    "Umbral: primera dimensión evaluada sin rechazos en ella ni en mayores; vacío si no existe."
+  ]
+}
