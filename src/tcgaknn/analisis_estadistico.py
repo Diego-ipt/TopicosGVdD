@@ -10,6 +10,8 @@ import pandas as pd
 from scipy.stats import binomtest
 from sklearn.metrics import confusion_matrix
 
+EMPTY = "__SIN_PREDICCION__"
+
 
 def mcnemar(y, exacto, lsh):
     """McNemar binomial exacto bilateral, con a/b/c/d según ENTREGA_KFOLD.md."""
@@ -56,7 +58,7 @@ def cargar(path):
         if g.fold.nunique() < 2:
             raise ValueError('Se requieren predicciones de al menos dos folds')
         for col in ['pred_exacto'] + [f'pred_lsh_m{m}' for m in ms]:
-            if not set(g[col]).issubset(labels):
+            if not set(g[col]).issubset(set(labels) | ({EMPTY} if col != 'pred_exacto' else set())):
                 raise ValueError(f'Etiquetas desconocidas en {col}')
         nbase = len(g) - g.groupby('fold').fold.transform('size')
         if (g.n_candidatos > nbase).any():
@@ -73,8 +75,8 @@ def dividir(a, b):
 
 
 def metricas(cm):
-    tp = np.diag(cm)
-    soporte, predichos = cm.sum(axis=1), cm.sum(axis=0)
+    tp = np.diag(cm[:, :cm.shape[0]])
+    soporte, predichos = cm.sum(axis=1), cm.sum(axis=0)[:cm.shape[0]]
     fn, fp = soporte-tp, predichos-tp
     tn = cm.sum()-tp-fn-fp
     return pd.DataFrame(dict(soporte=soporte, predichos=predichos, tp=tp, fp=fp, tn=tn, fn=fn,
@@ -83,7 +85,7 @@ def metricas(cm):
 
 
 def guardar_matriz(cm, labels, path):
-    pd.DataFrame(cm, index=labels, columns=labels).rename_axis('tipo_real').to_csv(path)
+    pd.DataFrame(cm, index=labels, columns=labels + ([EMPTY] if cm.shape[1]>len(labels) else [])).rename_axis('tipo_real').to_csv(path)
 
 
 def umbral_sostenido(ms, rechazos):
@@ -102,10 +104,14 @@ def analizar(csv_path, out, resumen_path=None, alpha=.05):
     if resumen and (sorted(resumen['ms']) != ms or sorted(resumen['seeds']) != seeds or resumen['folds'] != df.fold.nunique()):
         raise ValueError('El resumen JSON no corresponde al CSV')
     globales, clases, tests_g, tests_c = [], [], [], []
+    abstentions = any(df[f"pred_lsh_m{m}"].eq(EMPTY).any() for m in ms)
+    matrix_labels = labels + ([EMPTY] if abstentions else [])
+    def cm_for(y,pred):
+        return confusion_matrix(y,pred,labels=matrix_labels)[:len(labels), :]
     for seed, g in df.groupby('semilla', sort=True):
         y, e = g.tipo_real.to_numpy(), g.pred_exacto.to_numpy()
         n = len(g)
-        cm_e = confusion_matrix(y, e, labels=labels)
+        cm_e = cm_for(y, e)
         met_e = metricas(cm_e)
         norm_e = dividir(cm_e, cm_e.sum(axis=1, keepdims=True))
         if seed == seeds[0]:
@@ -114,7 +120,7 @@ def analizar(csv_path, out, resumen_path=None, alpha=.05):
         nbase = n-g.groupby('fold').fold.transform('size')
         for m in ms:
             l = g[f'pred_lsh_m{m}'].to_numpy()
-            cm = confusion_matrix(y, l, labels=labels)
+            cm = cm_for(y, l)
             met = metricas(cm)
             norm = dividir(cm, cm.sum(axis=1, keepdims=True))
             key = dict(semilla=int(seed), m=m)
@@ -125,6 +131,15 @@ def analizar(csv_path, out, resumen_path=None, alpha=.05):
             for col in ['precision','sensibilidad','especificidad','f1']:
                 row[f'{col}_macro_exacto'] = met_e[col].mean()
                 row[f'{col}_macro_lsh'] = met[col].mean()
+            row['cobertura_lsh'] = float(np.mean(l != EMPTY))
+            row['fraccion_menos_k'] = float(np.mean(g.n_candidatos < (resumen['k'] if resumen else 10)))
+            if 'recall_candidatos' in g:
+                row['recall_candidatos_medio'] = float(g.recall_candidatos.mean())
+            if 'pred_candidatos_exactos' in g:
+                cp=g.pred_candidatos_exactos.to_numpy()
+                cm_cp=confusion_matrix(y,cp,labels=labels+[EMPTY])[:len(labels),:]
+                row['f1_macro_candidatos_exactos']=float(metricas(cm_cp).f1.mean())
+                row['accuracy_candidatos_exactos']=float(np.mean(cp==y))
             row['perdida_f1_macro_pp'] = 100*(row['f1_macro_exacto']-row['f1_macro_lsh'])
             if resumen:
                 r = resumen['lsh'][str(seed)][str(m)]
@@ -148,6 +163,11 @@ def analizar(csv_path, out, resumen_path=None, alpha=.05):
                 for col in ['predichos','tp','fp','tn','fn','precision','sensibilidad','especificidad','f1']:
                     cr[f'{col}_exacto'] = met_e.loc[i,col]
                     cr[f'{col}_lsh'] = met.loc[i,col]
+                if 'pureza_vecinos_exactos' in g:
+                    cr['pureza_vecinos_exactos']=float(g.loc[mask,'pureza_vecinos_exactos'].mean())
+                    cr['margen_voto_exacto']=float(g.loc[mask,'margen_voto_exacto'].mean())
+                if 'recall_candidatos' in g:
+                    cr['recall_candidatos']=float(g.loc[mask,'recall_candidatos'].mean())
                 cr['perdida_sensibilidad_pp'] = 100*(cr['sensibilidad_exacto']-cr['sensibilidad_lsh'])
                 cr['perdida_f1_pp'] = 100*(cr['f1_exacto']-cr['f1_lsh'])
                 clases.append(cr)
@@ -179,7 +199,7 @@ def analizar(csv_path, out, resumen_path=None, alpha=.05):
             m_sin_diferencias_detectadas_holm=umbral_sostenido(ms,q.groupby('m').significativo_holm.any().reindex(ms).tolist())))
     for name, table in [('metricas_globales',G),('metricas_por_clase',C),('resumen_global',S.reset_index()),('resumen_por_clase',CS),('mcnemar_global',TG),('mcnemar_por_clase',TC),('umbrales_por_clase',pd.DataFrame(thresholds)),('umbrales_globales',pd.DataFrame(tg_thresholds))]:
         table.to_csv(out/f'{name}.csv',index=False)
-    meta=dict(alpha=alpha,ms=ms,seeds=[int(s) for s in seeds],clases=labels,n_pacientes=len(df)//len(seeds),
+    meta=dict(alpha=alpha,ms=ms,seeds=[int(s) for s in seeds],clases=labels, columnas_matriz=matrix_labels, algoritmo=resumen.get("algorithm","simhash") if resumen else None, referencia=resumen.get("metric","cosine") if resumen else None,n_pacientes=len(df)//len(seeds),
               folds=int(df.fold.nunique()), csv=str(csv_path), resumen=str(resumen_path) if resumen_path else None,
               advertencias=['Predicciones OOF: bases de folds solapadas; inferencia exploratoria.', 'No mezclar semillas ni interpretar p>=alpha como equivalencia.', 'Holm por clase: familia de clases dentro de cada (semilla,m); global: familia de dimensiones dentro de cada semilla.', 'Umbral: primera dimensión evaluada sin rechazos en ella ni en mayores; vacío si no existe.'])
     (out/'metadata.json').write_text(json.dumps(meta,ensure_ascii=False,indent=2),encoding='utf-8')

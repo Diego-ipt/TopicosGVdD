@@ -86,7 +86,8 @@ def main():
         selected=a.ms or [m for m in ms if m in (64,512,4096)] or [ms[0],ms[-1]]
         if seed not in seeds or not set(selected).issubset(ms): p.error('Semilla o m inexistente en los resultados')
         def matrix_plot(stem,title,suffix):
-            arr=pd.read_csv(matrix_dir/f'{stem}_{suffix}.csv',index_col=0).reindex(index=labels,columns=labels).to_numpy()
+            cols=meta.get('columnas_matriz',labels)
+            arr=pd.read_csv(matrix_dir/f'{stem}_{suffix}.csv',index_col=0).reindex(index=labels,columns=cols).to_numpy()
             fig,ax=plt.subplots(figsize=(10.5,9.5),layout='constrained')
             if suffix=='diferencia_pp':
                 lim=max(1,float(np.abs(arr).max())); im=ax.imshow(arr,cmap='RdBu_r',vmin=-lim,vmax=lim); cbl='LSH − exacto (pp)'
@@ -94,7 +95,7 @@ def main():
                 im=ax.imshow(arr*100,cmap='Blues',vmin=0,vmax=100); cbl='% de la clase real'
             else:
                 im=ax.imshow(arr,cmap='Blues',vmin=0); cbl='Pacientes'
-            ax.set_xticks(range(len(labels)),labels,rotation=90,fontsize=8); ax.set_yticks(range(len(labels)),labels,fontsize=8)
+            ax.set_xticks(range(len(cols)),cols,rotation=90,fontsize=8); ax.set_yticks(range(len(labels)),labels,fontsize=8)
             ax.set_xlabel('Clase predicha'); ax.set_ylabel('Clase real'); ax.set_title(title); fig.colorbar(im,ax=ax,shrink=.8,label=cbl); save(fig,f'matrices_confusion/{stem}_{suffix}')
         for suffix in ['absoluta','normalizada']: matrix_plot('exacto','k-NN exacto: '+suffix,suffix)
         pairs=[(s,m) for s in seeds for m in ms] if a.matrices=='todas' else [(seed,m) for m in sorted(set(selected))]

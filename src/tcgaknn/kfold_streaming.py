@@ -25,7 +25,8 @@ import numpy as np
 from .algoritmos.base import StreamingProjectionAccumulator
 from .algoritmos.exacto.exact import StreamingExactKNN
 from .cohorte_validada import build_cohort, save_audit
-from .preparacion_streaming import DEFAULT_TRANSFORM, _single_source, _transform, peak_rss_mib
+from .preparacion_streaming import DEFAULT_TRANSFORM, _single_source, _transform, peak_rss_mib, RowAccumulator
+from .algoritmos.lp.e2lsh import E2LSH
 
 FOLDS_FILE = "folds.npz"
 
@@ -57,15 +58,29 @@ def prepare_kfold_streaming(
     root: Path | str, out: Path | str, *, k: int = 5, fold_seed: int = 2026, lsh_seed: int = 2026,
     cols: int = 4096, with_exact: bool = True, transform: str = DEFAULT_TRANSFORM,
     batch_size: int = 256, max_genes: int | None = None, check_annotations: bool = False,
-    log: Callable[[str], None] = lambda s: None,
+    log: Callable[[str], None] = lambda s: None, p: int | None = None,
 ) -> dict[str, Any]:
     """Una pasada sobre A1 que deja listos los k folds para una semilla de proyección."""
+    if p not in (None, 1, 2):
+        raise ValueError("p debe ser None (SimHash), 1 o 2")
     root, out = Path(root), Path(out)
     if root.resolve() == out.resolve() or root.resolve() in out.resolve().parents:
         raise ValueError("La salida debe estar fuera de la carpeta de entrada")
     if cols < 1 or batch_size < 1:
         raise ValueError("cols y batch_size deben ser positivos")
     out.mkdir(parents=True, exist_ok=True)
+    old_meta_path = out / "metadata.json"
+    if old_meta_path.exists():
+        old = json.loads(old_meta_path.read_text(encoding="utf-8"))
+        expected = dict(k=k, fold_seed=fold_seed, cols=cols, transform=transform, p=p, max_genes=max_genes)
+        if any(old.get(key) != val for key, val in expected.items() if key != "max_genes" or p is not None):
+            raise ValueError("Preparación incompatible con metadata.json; utilice otra carpeta")
+        if p is not None:
+            # Una pasada interrumpida nunca debe quedar marcada como completa.
+            old.get("passes", {}).pop(str(lsh_seed), None)
+            if with_exact:
+                old.pop("exact_from_seed_pass", None)
+            old_meta_path.write_text(json.dumps(old, ensure_ascii=False, indent=2), encoding="utf-8")
     a1 = _single_source(root, "expression")
     _single_source(root, "clinical_cdr")
     _single_source(root, "sample_quality")
@@ -83,10 +98,17 @@ def prepare_kfold_streaming(
         if not (np.array_equal(prev["folds"], folds) and list(prev["patient_ids"]) == list(cohort.patient_ids)):
             raise ValueError("Los folds o la cohorte no coinciden con los ya guardados en la carpeta de salida")
     base_masks = [folds != f for f in range(k)]
-    accs = [StreamingProjectionAccumulator(n, cols, lsh_seed, standardize=False, batch_size=batch_size)
-            for _ in range(k)]
-    exact = ([StreamingExactKNN(n, np.flatnonzero(folds == f), np.flatnonzero(folds != f), metrics=("cosine",),
-                                standardize=False, batch_size=batch_size, gram_path=out / f"gram_f{f}.npy")
+    if p is None:
+        accs = [StreamingProjectionAccumulator(n, cols, lsh_seed, standardize=False, batch_size=batch_size)
+                for _ in range(k)]
+    else:
+        generator = E2LSH(p=p, L=cols, r=1, seed=lsh_seed, rerank="proj")
+        accs = [RowAccumulator(n, cols, generator.a_row, batch_size) for _ in range(k)]
+        sqnorms = np.zeros((k, n), dtype=np.float64)
+    metric = "l1" if p == 1 else "cosine"
+    exact = ([StreamingExactKNN(n, np.flatnonzero(folds == f), np.flatnonzero(folds != f), metrics=(metric,),
+                                standardize=False, batch_size=batch_size, gram_path=out / f"gram_f{f}.npy",
+                                l1_path=out / f"l1_f{f}.npy")
               for f in range(k)] if with_exact else None)
     used = np.zeros(k, dtype=np.int64)
     rejected = [Counter() for _ in range(k)]
@@ -116,6 +138,8 @@ def prepare_kfold_streaming(
                 continue
             z = np.where(finite, (v - mu) / sd, 0.0).astype(np.float32)
             accs[f].update(gid, z)
+            if p is not None:
+                sqnorms[f] += np.square(z, dtype=np.float64)
             if exact is not None:
                 exact[f].update(gid, z)
             used[f] += 1
@@ -124,12 +148,18 @@ def prepare_kfold_streaming(
     if not used.all():
         raise ValueError("Algún fold quedó sin genes utilizables")
     for f in range(k):
-        np.save(out / f"Y_f{f}_s{lsh_seed}.npy", accs[f].raw())  # float64, igual que el protocolo original
-        np.save(out / f"sqnorm_f{f}.npy", accs[f].sqnorm)
+        Y = accs[f].raw() if p is None else accs[f].result()
+        np.save(out / f"Y_f{f}_s{lsh_seed}.npy", Y)
+        del Y
+        norm = accs[f].sqnorm if p is None else sqnorms[f]
+        norm_path = out / f"sqnorm_f{f}.npy"
+        if p is not None and norm_path.exists() and not np.allclose(np.load(norm_path), norm, rtol=1e-10, atol=1e-8):
+            raise ValueError("Normas distintas respecto a preparación anterior")
+        np.save(norm_path, norm)
         accs[f] = None  # libera memoria antes del siguiente fold
         if exact is not None:
             exact[f]._flush()
-            exact[f].G.flush()
+            (exact[f].L1 if p == 1 else exact[f].G).flush()
             exact[f] = None
     if not folds_path.exists():
         np.savez_compressed(folds_path, folds=folds, labels=cohort.labels,
@@ -139,7 +169,7 @@ def prepare_kfold_streaming(
     meta = json.loads(meta_path.read_text(encoding="utf-8")) if meta_path.exists() else {}
     meta.update({
         "mode": "kfold_streaming", "k": k, "fold_seed": fold_seed, "cols": cols, "transform": transform,
-        "cohort_total": n, "genes_read": read,
+        "cohort_total": n, "genes_read": read, "p": p, "max_genes": max_genes, "metric": metric,
         "fold_sizes": [int((folds == f).sum()) for f in range(k)],
         "count_by_class": cohort.counts(),
         "class_counts_by_fold": [dict(Counter(cohort.labels[folds == f].tolist())) for f in range(k)],

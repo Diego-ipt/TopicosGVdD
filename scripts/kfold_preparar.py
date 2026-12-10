@@ -23,13 +23,14 @@ def main() -> None:
     ap.add_argument("--fold-seed", type=int, default=2026)
     ap.add_argument("--lsh-seed", type=int, default=2026)
     ap.add_argument("--cols", type=int, default=4096, help="columnas de proyección (= m máximo)")
+    ap.add_argument("--p", type=int, choices=[1, 2], help="Preparar E2LSH p-estable; sin esta opción conserva SimHash")
     ap.add_argument("--no-exact", action="store_true", help="no acumular el Gram exacto (pasadas de semillas extra)")
     ap.add_argument("--batch-size", type=int, default=256)
     ap.add_argument("--max-genes", type=int, default=None, help="solo para pruebas rápidas")
     args = ap.parse_args()
     meta = prepare_kfold_streaming(args.raw, args.out, k=args.k, fold_seed=args.fold_seed, lsh_seed=args.lsh_seed,
                                    cols=args.cols, with_exact=not args.no_exact, batch_size=args.batch_size,
-                                   max_genes=args.max_genes, log=print)
+                                   max_genes=args.max_genes, log=print, p=args.p)
     print(json.dumps({key: meta[key] for key in ("cohort_total", "fold_sizes", "genes_read")}, ensure_ascii=False))
     print(json.dumps(meta["passes"][str(args.lsh_seed)], ensure_ascii=False))
 
