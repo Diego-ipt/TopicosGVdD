@@ -1,0 +1,109 @@
+{
+ "coseno": {
+  "spearman_contraste": [
+   0.48629679144385035,
+   0.004111954369927357
+  ],
+  "spearman_logn": [
+   0.36442663354080096,
+   0.037063765248543386
+  ],
+  "spearman_nk": [
+   0.20187165775401072,
+   0.25991312491482343
+  ],
+  "hubness": {
+   "k": 10,
+   "asimetria": 2.1623325616771796,
+   "max": 113,
+   "frac_nunca_vecino": 0.0734800043351035,
+   "top30_tipos": {
+    "BRCA": 9,
+    "CESC": 2,
+    "COAD": 2,
+    "ESCA": 1,
+    "HNSC": 3,
+    "KIRC": 4,
+    "LGG": 1,
+    "LIHC": 2,
+    "OV": 1,
+    "PRAD": 2,
+    "READ": 1,
+    "SKCM": 1,
+    "STAD": 1
+   }
+  },
+  "radio_abs": 1.2697110176086426
+ },
+ "euclidiana": {
+  "spearman_contraste": [
+   0.8392379679144386,
+   1.0501094661853537e-09
+  ],
+  "spearman_logn": [
+   0.2878636068611281,
+   0.10427248653722912
+  ],
+  "spearman_nk": [
+   0.4221256684491979,
+   0.014404224427197717
+  ],
+  "hubness": {
+   "k": 10,
+   "asimetria": 3.231719027057123,
+   "max": 220,
+   "frac_nunca_vecino": 0.16180773815974855,
+   "top30_tipos": {
+    "BLCA": 1,
+    "BRCA": 7,
+    "CESC": 2,
+    "COAD": 3,
+    "ESCA": 1,
+    "HNSC": 2,
+    "KIRC": 1,
+    "LIHC": 2,
+    "LUAD": 3,
+    "LUSC": 5,
+    "OV": 1,
+    "PRAD": 1,
+    "SKCM": 1
+   }
+  },
+  "radio_abs": 144.20232849121095
+ },
+ "manhattan": {
+  "spearman_contraste": [
+   0.8412433155080213,
+   8.77243176530999e-10
+  ],
+  "spearman_logn": [
+   0.23771315270413715,
+   0.18282986534722798
+  ],
+  "spearman_nk": [
+   0.3616310160427808,
+   0.03865111056750519
+  ],
+  "hubness": {
+   "k": 10,
+   "asimetria": 2.752728386609818,
+   "max": 188,
+   "frac_nunca_vecino": 0.11433835482822152,
+   "top30_tipos": {
+    "BLCA": 1,
+    "BRCA": 8,
+    "CESC": 4,
+    "COAD": 3,
+    "HNSC": 2,
+    "KIRC": 1,
+    "LIHC": 1,
+    "LUAD": 1,
+    "LUSC": 4,
+    "OV": 1,
+    "PAAD": 1,
+    "SKCM": 3
+   }
+  },
+  "radio_abs": 14785.9903125
+ }
+}
