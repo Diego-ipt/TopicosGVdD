@@ -1,0 +1,17 @@
+clase,f1_radio,grupo
+CHOL,0.21,dificil
+ESCA,0.24,dificil
+DLBC,0.25,dificil
+READ,0.28,dificil
+UCS,0.32,dificil
+UCEC,0.33,dificil
+BLCA,0.34,dificil
+LUSC,0.36,dificil
+OV,0.76,facil
+KIRC,0.77,facil
+LGG,0.80,facil
+TGCT,0.82,facil
+LIHC,0.88,facil
+LAML,0.90,facil
+THCA,0.91,facil
+PRAD,0.95,facil

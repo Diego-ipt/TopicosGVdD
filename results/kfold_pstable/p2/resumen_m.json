@@ -1,0 +1,562 @@
+{
+  "algorithm": "e2lsh_p2",
+  "metric": "cosine",
+  "p": 2,
+  "L": 8,
+  "r": 2,
+  "w": 0.9355276823043823,
+  "w_factor": 1.0,
+  "w_source": "validation_frozen_numeric",
+  "validation": {
+    "phase": "validation",
+    "n": "6459",
+    "method": "e2lsh_p2",
+    "metric": "cosine",
+    "replica": "0",
+    "k": "10",
+    "n_queries": "1384",
+    "L": "8",
+    "r": "2",
+    "w": "0.9355276823043823",
+    "w_factor": "1.0",
+    "m": "",
+    "hash_cols_used": "16",
+    "rerank_cols_used": "256",
+    "accuracy": "0.916907514450867",
+    "balanced_accuracy": "0.888069749659015",
+    "f1_macro": "0.8877320697909165",
+    "vote_concordance_vs_exact": "0.9552023121387283",
+    "recall_at_k": "0.5520231213872833",
+    "coverage": "1.0",
+    "fraction_candidates": "0.4205132955136311",
+    "mean_candidates": "2716.0953757225434",
+    "fraction_with_less_than_k": "0.0",
+    "delta_accuracy_vs_exact": "-0.016618497109826547",
+    "delta_f1_vs_exact": "-0.013800668923145465",
+    "meets_quality_targets": "False",
+    "meets_candidate_budget": "True",
+    "meets_efficiency_and_quality": "False",
+    "build_seconds": "0.013123208000024533",
+    "latency_ms_median": "2.2311735000357658",
+    "latency_ms_p95": "2.973546050020559",
+    "latency_stage": "sketch_precomputed_index_lookup_and_rerank",
+    "latency_ratio_vs_cached_exact": "0.03481934508087514",
+    "resident_bytes_estimate": "7234208",
+    "exact_stream_ms_per_query_amortized": "",
+    "amortized_ratio_vs_exact_stream": "",
+    "process_peak_rss_mib_cumulative": "360.9921875",
+    "qualified_on_validation": "",
+    "selection_reason": "",
+    "error": ""
+  },
+  "k": 10,
+  "ms": [
+    64,
+    128,
+    256,
+    512,
+    1024,
+    2048,
+    4096
+  ],
+  "seeds": [
+    2026,
+    2027,
+    2028
+  ],
+  "folds": 5,
+  "exacto": {
+    "accuracy": 0.9332394060908205
+  },
+  "lsh": {
+    "2026": {
+      "64": {
+        "accuracy": 0.8804595209710632,
+        "recall_medio": 0.3537986344423973,
+        "fraccion_candidatos_media": 0.4208512110201551,
+        "concordancia_con_exacto": 0.9097214696000867,
+        "recall_candidatos_medio": 0.742028828438279,
+        "accuracy_candidatos_exactos": 0.9307467215779777,
+        "seconds_query": 9.873906344007992,
+        "rerank_bytes_by_fold": [
+          1889536,
+          1889536,
+          1889792,
+          1889792,
+          1889792
+        ],
+        "index_bytes_by_fold": [
+          2598240,
+          2598240,
+          2598592,
+          2598592,
+          2598592
+        ]
+      },
+      "128": {
+        "accuracy": 0.9074455402622738,
+        "recall_medio": 0.4602687764170369,
+        "fraccion_candidatos_media": 0.4208512110201551,
+        "concordancia_con_exacto": 0.9422347458545572,
+        "recall_candidatos_medio": 0.742028828438279,
+        "accuracy_candidatos_exactos": 0.9307467215779777,
+        "seconds_query": 17.447153346998675,
+        "rerank_bytes_by_fold": [
+          3779072,
+          3779072,
+          3779584,
+          3779584,
+          3779584
+        ],
+        "index_bytes_by_fold": [
+          4487776,
+          4487776,
+          4488384,
+          4488384,
+          4488384
+        ]
+      },
+      "256": {
+        "accuracy": 0.9191503197138832,
+        "recall_medio": 0.5472851414327518,
+        "fraccion_candidatos_media": 0.4208512110201551,
+        "concordancia_con_exacto": 0.9563238322314945,
+        "recall_candidatos_medio": 0.742028828438279,
+        "accuracy_candidatos_exactos": 0.9307467215779777,
+        "seconds_query": 30.998968466992665,
+        "rerank_bytes_by_fold": [
+          7558144,
+          7558144,
+          7559168,
+          7559168,
+          7559168
+        ],
+        "index_bytes_by_fold": [
+          8266848,
+          8266848,
+          8267968,
+          8267968,
+          8267968
+        ]
+      },
+      "512": {
+        "accuracy": 0.9242440663270836,
+        "recall_medio": 0.6166576352010404,
+        "fraccion_candidatos_media": 0.4208512110201551,
+        "concordancia_con_exacto": 0.9660778151078357,
+        "recall_candidatos_medio": 0.742028828438279,
+        "accuracy_candidatos_exactos": 0.9307467215779777,
+        "seconds_query": 57.33989289305464,
+        "rerank_bytes_by_fold": [
+          15116288,
+          15116288,
+          15118336,
+          15118336,
+          15118336
+        ],
+        "index_bytes_by_fold": [
+          15824992,
+          15824992,
+          15827136,
+          15827136,
+          15827136
+        ]
+      },
+      "1024": {
+        "accuracy": 0.927061883602471,
+        "recall_medio": 0.6631191069686788,
+        "fraccion_candidatos_media": 0.4208512110201551,
+        "concordancia_con_exacto": 0.9708464289584914,
+        "recall_candidatos_medio": 0.742028828438279,
+        "accuracy_candidatos_exactos": 0.9307467215779777,
+        "seconds_query": 115.2184664729939,
+        "rerank_bytes_by_fold": [
+          30232576,
+          30232576,
+          30236672,
+          30236672,
+          30236672
+        ],
+        "index_bytes_by_fold": [
+          30941280,
+          30941280,
+          30945472,
+          30945472,
+          30945472
+        ]
+      },
+      "2048": {
+        "accuracy": 0.927061883602471,
+        "recall_medio": 0.6935948845778693,
+        "fraccion_candidatos_media": 0.4208512110201551,
+        "concordancia_con_exacto": 0.9709548065460063,
+        "recall_candidatos_medio": 0.742028828438279,
+        "accuracy_candidatos_exactos": 0.9307467215779777,
+        "seconds_query": 249.32540689795132,
+        "rerank_bytes_by_fold": [
+          60465152,
+          60465152,
+          60473344,
+          60473344,
+          60473344
+        ],
+        "index_bytes_by_fold": [
+          61173856,
+          61173856,
+          61182144,
+          61182144,
+          61182144
+        ]
+      },
+      "4096": {
+        "accuracy": 0.9285791698276796,
+        "recall_medio": 0.7140999241356888,
+        "fraccion_candidatos_media": 0.4208512110201551,
+        "concordancia_con_exacto": 0.9761569307467216,
+        "recall_candidatos_medio": 0.742028828438279,
+        "accuracy_candidatos_exactos": 0.9307467215779777,
+        "seconds_query": 517.4626409289922,
+        "rerank_bytes_by_fold": [
+          120930304,
+          120930304,
+          120946688,
+          120946688,
+          120946688
+        ],
+        "index_bytes_by_fold": [
+          121639008,
+          121639008,
+          121655488,
+          121655488,
+          121655488
+        ]
+      }
+    },
+    "2027": {
+      "64": {
+        "accuracy": 0.8878291969220765,
+        "recall_medio": 0.3588923810555977,
+        "fraccion_candidatos_media": 0.420181757567934,
+        "concordancia_con_exacto": 0.9164408800260107,
+        "recall_candidatos_medio": 0.7407824861818576,
+        "accuracy_candidatos_exactos": 0.9302048336404032,
+        "seconds_query": 9.438409449030587,
+        "rerank_bytes_by_fold": [
+          1889536,
+          1889536,
+          1889792,
+          1889792,
+          1889792
+        ],
+        "index_bytes_by_fold": [
+          2598240,
+          2598240,
+          2598592,
+          2598592,
+          2598592
+        ]
+      },
+      "128": {
+        "accuracy": 0.9099382247751165,
+        "recall_medio": 0.46504822802644413,
+        "fraccion_candidatos_media": 0.420181757567934,
+        "concordancia_con_exacto": 0.9460279614175788,
+        "recall_candidatos_medio": 0.7407824861818576,
+        "accuracy_candidatos_exactos": 0.9302048336404032,
+        "seconds_query": 17.63708204800787,
+        "rerank_bytes_by_fold": [
+          3779072,
+          3779072,
+          3779584,
+          3779584,
+          3779584
+        ],
+        "index_bytes_by_fold": [
+          4487776,
+          4487776,
+          4488384,
+          4488384,
+          4488384
+        ]
+      },
+      "256": {
+        "accuracy": 0.9213178714641812,
+        "recall_medio": 0.5472959791915032,
+        "fraccion_candidatos_media": 0.420181757567934,
+        "concordancia_con_exacto": 0.9597919150319714,
+        "recall_candidatos_medio": 0.7407824861818576,
+        "accuracy_candidatos_exactos": 0.9302048336404032,
+        "seconds_query": 31.157088751948322,
+        "rerank_bytes_by_fold": [
+          7558144,
+          7558144,
+          7559168,
+          7559168,
+          7559168
+        ],
+        "index_bytes_by_fold": [
+          8266848,
+          8266848,
+          8267968,
+          8267968,
+          8267968
+        ]
+      },
+      "512": {
+        "accuracy": 0.924894331852173,
+        "recall_medio": 0.6174379538311477,
+        "fraccion_candidatos_media": 0.420181757567934,
+        "concordancia_con_exacto": 0.9669448358079549,
+        "recall_candidatos_medio": 0.7407824861818576,
+        "accuracy_candidatos_exactos": 0.9302048336404032,
+        "seconds_query": 57.4128285930783,
+        "rerank_bytes_by_fold": [
+          15116288,
+          15116288,
+          15118336,
+          15118336,
+          15118336
+        ],
+        "index_bytes_by_fold": [
+          15824992,
+          15824992,
+          15827136,
+          15827136,
+          15827136
+        ]
+      },
+      "1024": {
+        "accuracy": 0.9269535060149561,
+        "recall_medio": 0.6655034138940067,
+        "fraccion_candidatos_media": 0.420181757567934,
+        "concordancia_con_exacto": 0.9705212961959466,
+        "recall_candidatos_medio": 0.7407824861818576,
+        "accuracy_candidatos_exactos": 0.9302048336404032,
+        "seconds_query": 116.27852208993863,
+        "rerank_bytes_by_fold": [
+          30232576,
+          30232576,
+          30236672,
+          30236672,
+          30236672
+        ],
+        "index_bytes_by_fold": [
+          30941280,
+          30941280,
+          30945472,
+          30945472,
+          30945472
+        ]
+      },
+      "2048": {
+        "accuracy": 0.9283624146526498,
+        "recall_medio": 0.6947978757992846,
+        "fraccion_candidatos_media": 0.420181757567934,
+        "concordancia_con_exacto": 0.9726888479462447,
+        "recall_candidatos_medio": 0.7407824861818576,
+        "accuracy_candidatos_exactos": 0.9302048336404032,
+        "seconds_query": 248.90120603394462,
+        "rerank_bytes_by_fold": [
+          60465152,
+          60465152,
+          60473344,
+          60473344,
+          60473344
+        ],
+        "index_bytes_by_fold": [
+          61173856,
+          61173856,
+          61182144,
+          61182144,
+          61182144
+        ]
+      },
+      "4096": {
+        "accuracy": 0.9295545681153138,
+        "recall_medio": 0.7131895524005636,
+        "fraccion_candidatos_media": 0.420181757567934,
+        "concordancia_con_exacto": 0.9757234203966619,
+        "recall_candidatos_medio": 0.7407824861818576,
+        "accuracy_candidatos_exactos": 0.9302048336404032,
+        "seconds_query": 519.7300164000335,
+        "rerank_bytes_by_fold": [
+          120930304,
+          120930304,
+          120946688,
+          120946688,
+          120946688
+        ],
+        "index_bytes_by_fold": [
+          121639008,
+          121639008,
+          121655488,
+          121655488,
+          121655488
+        ]
+      }
+    },
+    "2028": {
+      "64": {
+        "accuracy": 0.8818684296087569,
+        "recall_medio": 0.35815541346049634,
+        "fraccion_candidatos_media": 0.42172712663387224,
+        "concordancia_con_exacto": 0.9112387558252953,
+        "recall_candidatos_medio": 0.7327300314295003,
+        "accuracy_candidatos_exactos": 0.9264116180773816,
+        "seconds_query": 9.63809717096592,
+        "rerank_bytes_by_fold": [
+          1889536,
+          1889536,
+          1889792,
+          1889792,
+          1889792
+        ],
+        "index_bytes_by_fold": [
+          2598240,
+          2598240,
+          2598592,
+          2598592,
+          2598592
+        ]
+      },
+      "128": {
+        "accuracy": 0.9085293161374228,
+        "recall_medio": 0.4613525522921859,
+        "fraccion_candidatos_media": 0.42172712663387224,
+        "concordancia_con_exacto": 0.9412593475669232,
+        "recall_candidatos_medio": 0.7327300314295003,
+        "accuracy_candidatos_exactos": 0.9264116180773816,
+        "seconds_query": 17.263753311970504,
+        "rerank_bytes_by_fold": [
+          3779072,
+          3779072,
+          3779584,
+          3779584,
+          3779584
+        ],
+        "index_bytes_by_fold": [
+          4487776,
+          4487776,
+          4488384,
+          4488384,
+          4488384
+        ]
+      },
+      "256": {
+        "accuracy": 0.9190419421263682,
+        "recall_medio": 0.5450092120949388,
+        "fraccion_candidatos_media": 0.42172712663387224,
+        "concordancia_con_exacto": 0.9584913839817926,
+        "recall_candidatos_medio": 0.7327300314295003,
+        "accuracy_candidatos_exactos": 0.9264116180773816,
+        "seconds_query": 30.564633873000275,
+        "rerank_bytes_by_fold": [
+          7558144,
+          7558144,
+          7559168,
+          7559168,
+          7559168
+        ],
+        "index_bytes_by_fold": [
+          8266848,
+          8266848,
+          8267968,
+          8267968,
+          8267968
+        ]
+      },
+      "512": {
+        "accuracy": 0.9234854232144792,
+        "recall_medio": 0.609352985802536,
+        "fraccion_candidatos_media": 0.42172712663387224,
+        "concordancia_con_exacto": 0.9655359271702612,
+        "recall_candidatos_medio": 0.7327300314295003,
+        "accuracy_candidatos_exactos": 0.9264116180773816,
+        "seconds_query": 57.7800803860664,
+        "rerank_bytes_by_fold": [
+          15116288,
+          15116288,
+          15118336,
+          15118336,
+          15118336
+        ],
+        "index_bytes_by_fold": [
+          15824992,
+          15824992,
+          15827136,
+          15827136,
+          15827136
+        ]
+      },
+      "1024": {
+        "accuracy": 0.9280372818901051,
+        "recall_medio": 0.6575159856941584,
+        "fraccion_candidatos_media": 0.42172712663387224,
+        "concordancia_con_exacto": 0.9695458979083126,
+        "recall_candidatos_medio": 0.7327300314295003,
+        "accuracy_candidatos_exactos": 0.9264116180773816,
+        "seconds_query": 114.94878215000062,
+        "rerank_bytes_by_fold": [
+          30232576,
+          30232576,
+          30236672,
+          30236672,
+          30236672
+        ],
+        "index_bytes_by_fold": [
+          30941280,
+          30941280,
+          30945472,
+          30945472,
+          30945472
+        ]
+      },
+      "2048": {
+        "accuracy": 0.9280372818901051,
+        "recall_medio": 0.6881109786496153,
+        "fraccion_candidatos_media": 0.42172712663387224,
+        "concordancia_con_exacto": 0.9724720927712149,
+        "recall_candidatos_medio": 0.7327300314295003,
+        "accuracy_candidatos_exactos": 0.9264116180773816,
+        "seconds_query": 254.3080669979463,
+        "rerank_bytes_by_fold": [
+          60465152,
+          60465152,
+          60473344,
+          60473344,
+          60473344
+        ],
+        "index_bytes_by_fold": [
+          61173856,
+          61173856,
+          61182144,
+          61182144,
+          61182144
+        ]
+      },
+      "4096": {
+        "accuracy": 0.9279289043025902,
+        "recall_medio": 0.7072179473284924,
+        "fraccion_candidatos_media": 0.42172712663387224,
+        "concordancia_con_exacto": 0.9737726238213937,
+        "recall_candidatos_medio": 0.7327300314295003,
+        "accuracy_candidatos_exactos": 0.9264116180773816,
+        "seconds_query": 536.9247675909646,
+        "rerank_bytes_by_fold": [
+          120930304,
+          120930304,
+          120946688,
+          120946688,
+          120946688
+        ],
+        "index_bytes_by_fold": [
+          121639008,
+          121639008,
+          121655488,
+          121655488,
+          121655488
+        ]
+      }
+    }
+  }
+}

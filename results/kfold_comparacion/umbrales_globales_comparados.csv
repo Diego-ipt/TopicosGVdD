@@ -1,0 +1,13 @@
+algoritmo,referencia,semilla,m_sin_diferencias_detectadas,m_sin_diferencias_detectadas_holm
+simhash,coseno,2026,2048.0,2048.0
+simhash,coseno,2027,4096.0,2048.0
+simhash,coseno,2028,4096.0,4096.0
+simhash,coseno,todas,4096.0,4096.0
+p2,coseno,2026,,
+p2,coseno,2027,,
+p2,coseno,2028,,
+p2,coseno,todas,,
+p1,Manhattan,2026,,
+p1,Manhattan,2027,,
+p1,Manhattan,2028,,
+p1,Manhattan,todas,,

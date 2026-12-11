@@ -40,6 +40,7 @@ Referencias de las fórmulas:
 from __future__ import annotations
 
 import time
+from pathlib import Path
 from collections.abc import Callable, Sequence
 from typing import Any
 
@@ -211,9 +212,10 @@ class ExactKNN:
         if self.metric in SIMILARITY_METRICS:
             return Qb @ X.T
         if self.metric == "l2":
-            qsq = np.einsum("ij,ij->i", Qb, Qb, dtype=np.float64)
-            D2 = qsq[:, None] + self._sq[None, :] - 2.0 * (Qb @ X.T).astype(np.float64)
-            return np.maximum(D2, 0.0)
+            # Ground truth fiable: distancias directas en float64, sin errores
+            # por cancelación ni exclusión prematura de candidatos casi empatados.
+            from scipy.spatial.distance import cdist
+            return cdist(Qb.astype(np.float64), X.astype(np.float64), metric="euclidean")
         out = np.zeros((Qb.shape[0], X.shape[0]), dtype=np.float64)
         return l1_accumulate(Qb, X, out)
 
@@ -251,10 +253,8 @@ class ExactKNN:
         for s in range(0, nq, self.block_size):
             Qb = np.ascontiguousarray(Qp[s : s + self.block_size])
             S = self._block_scores(Qb)
-            if self.metric == "l2":
-                bi, bv = self._refine_l2(Qb, S, k)
-            else:
-                bi, bv = topk(S, k, largest=largest)
+            # L2 ya son distancias directas de `cdist`, no distancias al cuadrado.
+            bi, bv = topk(S, k, largest=largest)
             idx[s : s + Qb.shape[0]] = bi
             scores[s : s + Qb.shape[0]] = bv
         stats: dict[str, Any] = {
@@ -337,6 +337,8 @@ class StreamingExactKNN:
         fit_mask: np.ndarray | None = None,
         transform: Callable[[np.ndarray], np.ndarray] | None = None,
         batch_size: int = 256,
+        gram_path: Path | str | None = None,
+        l1_path: Path | str | None = None,
     ):
         self.n_samples = int(n_samples)
         self.query_idx = np.asarray(query_idx, dtype=np.int64)
@@ -356,8 +358,12 @@ class StreamingExactKNN:
         nq, nb = self.query_idx.size, self.base_idx.size
         self._need_dot = any(m != "l1" for m in self.metrics)
         self._need_l1 = "l1" in self.metrics
-        self.G = np.zeros((nq, nb), dtype=np.float64) if self._need_dot else None
-        self.L1 = np.zeros((nq, nb), dtype=np.float64) if self._need_l1 else None
+        # Matrices Q×B respaldadas en disco (mmap): no ocupan RAM de forma obligatoria.
+        from numpy.lib.format import open_memmap
+        self.G = (open_memmap(str(gram_path), mode="w+", dtype=np.float64, shape=(nq, nb))
+                  if gram_path is not None else np.zeros((nq, nb), dtype=np.float64)) if self._need_dot else None
+        self.L1 = (open_memmap(str(l1_path), mode="w+", dtype=np.float64, shape=(nq, nb))
+                   if l1_path is not None else np.zeros((nq, nb), dtype=np.float64)) if self._need_l1 else None
         self.sq_q = np.zeros(nq, dtype=np.float64)
         self.sq_b = np.zeros(nb, dtype=np.float64)
         self.sum_q = np.zeros(nq, dtype=np.float64)

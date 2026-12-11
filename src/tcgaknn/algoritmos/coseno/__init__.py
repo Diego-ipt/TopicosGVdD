@@ -1,7 +1,7 @@
 """Medida angular: similitud coseno (y Pearson, aplicando coseno a vectores centrados por muestra).
 
 Es la medida recomendada para las ómicas continuas tras log2 / M-value, z-score por
-rasgo y L2 por muestra (ver ``docs/analisis_medidas_similitud.md``); en ese espacio
+rasgo y L2 por muestra (ver ``results/exploratorio/perfil/RESUMEN.md``); en ese espacio
 coincide con L2.
 
 - ``simhash``: firmas de hiperplanos aleatorios, P[bit igual] = 1 − θ/π (Charikar 2002).

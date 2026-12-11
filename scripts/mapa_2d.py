@@ -1,7 +1,7 @@
 """Mapa 2D de los pacientes por tipo de cáncer (PCA y t-SNE sobre RP-256 del stream).
 
-    python scripts/mapa_2d.py <carpeta_gdc> [--out results/mapa] [--fig results/figures]
-    python scripts/mapa_2d.py --desde results/mapa/proyecciones.npz   # rehace figuras sin el stream
+    python scripts/mapa_2d.py <carpeta_gdc> [--out results/exploratorio/mapa] [--fig results/exploratorio/figuras]
+    python scripts/mapa_2d.py --desde results/exploratorio/mapa/proyecciones.npz   # rehace figuras sin el stream
 
 Una pasada del stream de expresión completa (misma selección y consultas que
 ``scripts/experimento_completo.py``) da la proyección RP-256 de cada paciente.
@@ -51,9 +51,13 @@ def embeddings(P: np.ndarray, seed: int) -> tuple[np.ndarray, np.ndarray, np.nda
     from sklearn.decomposition import PCA
     from sklearn.manifold import TSNE
 
-    pca = PCA(n_components=50, random_state=seed).fit(P)
+    # Con los datos reales se usan 50 componentes y perplejidad 30; con el set de
+    # prueba (pocos pacientes) se acotan para que PCA y t-SNE sigan siendo válidos.
+    pca = PCA(n_components=min(50, *P.shape), random_state=seed).fit(P)
     Z50 = pca.transform(P)
-    tsne = TSNE(n_components=2, perplexity=30, init="pca", random_state=seed, learning_rate="auto").fit_transform(Z50)
+    perplexity = min(30.0, (P.shape[0] - 1) / 3)
+    tsne = TSNE(n_components=2, perplexity=perplexity, init="pca", random_state=seed,
+                learning_rate="auto").fit_transform(Z50)
     return Z50[:, :2], tsne, pca.explained_variance_ratio_[:2]
 
 
@@ -246,8 +250,8 @@ def main() -> None:
     ap = argparse.ArgumentParser()
     ap.add_argument("root", type=Path, nargs="?")
     ap.add_argument("--desde", type=Path, help="proyecciones.npz ya calculadas (no lee el stream)")
-    ap.add_argument("--out", type=Path, default=ROOT / "results" / "mapa")
-    ap.add_argument("--fig", type=Path, default=ROOT / "results" / "figures")
+    ap.add_argument("--out", type=Path, default=ROOT / "results" / "exploratorio" / "mapa")
+    ap.add_argument("--fig", type=Path, default=ROOT / "results" / "exploratorio" / "figuras")
     ap.add_argument("--seed", type=int, default=2026)
     ap.add_argument("--queries", type=int, default=500)
     a = ap.parse_args()

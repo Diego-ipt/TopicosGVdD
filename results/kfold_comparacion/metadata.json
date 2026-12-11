@@ -1,0 +1,62 @@
+{
+  "ms": [
+    64,
+    128,
+    256,
+    512,
+    1024,
+    2048,
+    4096
+  ],
+  "seeds": [
+    2026,
+    2027,
+    2028
+  ],
+  "clases": [
+    "ACC",
+    "BLCA",
+    "BRCA",
+    "CESC",
+    "CHOL",
+    "COAD",
+    "DLBC",
+    "ESCA",
+    "GBM",
+    "HNSC",
+    "KICH",
+    "KIRC",
+    "KIRP",
+    "LAML",
+    "LGG",
+    "LIHC",
+    "LUAD",
+    "LUSC",
+    "MESO",
+    "OV",
+    "PAAD",
+    "PCPG",
+    "PRAD",
+    "READ",
+    "SARC",
+    "SKCM",
+    "STAD",
+    "TGCT",
+    "THCA",
+    "THYM",
+    "UCEC",
+    "UCS",
+    "UVM"
+  ],
+  "referencias": {
+    "simhash": "coseno",
+    "p2": "coseno",
+    "p1": "Manhattan"
+  },
+  "advertencias": [
+    "Correlaciones descriptivas, no prueba causal ni inferencial.",
+    "Las referencias exactas difieren para p1; recall no mide identidad de vecinos entre métricas.",
+    "No mezclar semillas; Holm por método, semilla y dimensión.",
+    "K-fold exploratorio; no equivalencia estadística."
+  ]
+}
